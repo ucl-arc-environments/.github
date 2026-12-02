@@ -49,15 +49,11 @@
       versioning: "loose",
     },
     {
-      description: "Disable minimum release age checks for own GitHub Actions",
-      matchManagers: ["github-actions"],
-      matchPackageNames: ["ucl-arc-environments/*"],
-      minimumReleaseAge: null,
-    },
-    {
-      description: "Disable minimum release age checks for own pre-commit hooks",
-      matchManagers: ["pre-commit"],
-      matchPackageNames: ["ucl-arc-environments/*"],
+      description: "Disable minimum release age checks for environments packages",
+      matchPackageNames: [
+        "ucl-arc-environments/*", // GitHub repositories, e.g. actions, pre-commit hooks, tags
+        "ghcr.io/ucl-arc-environments/*", // container images
+      ],
       minimumReleaseAge: null,
     },
   ],
