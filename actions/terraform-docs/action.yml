@@ -59,12 +59,12 @@ runs:
         private-key: ${{ inputs.github-app-private-key }}
       if: inputs.github-app-id != '' && inputs.github-app-private-key != ''
 
-    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         ref: ${{ github.event.pull_request.head.ref }}
       if: inputs.github-app-id == '' && inputs.github-app-private-key == ''
 
-    - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         ref: ${{ github.event.pull_request.head.ref }}
         token: ${{ steps.generate-token.outputs.token }}
